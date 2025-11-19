@@ -5,11 +5,11 @@ import { fetchNotes } from "../../services/noteService";
 import { useDebouncedCallback } from "use-debounce";
 import { BallTriangle } from "react-loader-spinner";
 
-import ReactPaginate from "react-paginate";
 import NoteList from "../NoteList/NoteList";
 import { useState } from "react";
 import Modal from "../Modal/Modal";
 import SearchBox from "../SearchBox/SearchBox";
+import Pagination from "../Pagination/Pagination";
 
 export default function App() {
   const [query, setQuery] = useState<string>("");
@@ -34,17 +34,7 @@ export default function App() {
       <header className={css.toolbar}>
         <SearchBox onChange={handleChange} />
         {data !== undefined && data?.totalPages > 1 && (
-          <ReactPaginate
-            pageCount={data?.totalPages}
-            pageRangeDisplayed={5}
-            marginPagesDisplayed={1}
-            onPageChange={({ selected }) => setPage(selected + 1)}
-            forcePage={page - 1}
-            containerClassName={css.pagination}
-            activeClassName={css.active}
-            nextLabel="→"
-            previousLabel="←"
-          />
+          <Pagination page={data.totalPages} changePage={(pg) => setPage(pg)} />
         )}
         <button className={css.button} onClick={() => setOpenModal(!openModal)}>
           Create note +
