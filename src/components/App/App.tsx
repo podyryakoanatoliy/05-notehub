@@ -1,7 +1,7 @@
 import css from "./App.module.css";
 import Alert from "@mui/material/Alert";
 import { useQuery } from "@tanstack/react-query";
-import { fetchNotes } from "../services/noteService";
+import { fetchNotes } from "../../services/noteService";
 import { useDebouncedCallback } from "use-debounce";
 import { BallTriangle } from "react-loader-spinner";
 

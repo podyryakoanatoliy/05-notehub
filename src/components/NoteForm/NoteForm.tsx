@@ -1,6 +1,6 @@
 import css from "./NoteForm.module.css";
 
-import { createNote } from "../services/noteService";
+import { createNote } from "../../services/noteService";
 
 import { useId } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
