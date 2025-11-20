@@ -33,7 +33,7 @@ export const fetchNotes = async (
 };
 
 // console.log(fetchNotes());
-export const createNote = async (values: FormValues): Promise<FormValues> => {
+export const createNote = async (values: FormValues): Promise<Note> => {
   const option = {
     headers: {
       accept: "application/json",
@@ -42,11 +42,12 @@ export const createNote = async (values: FormValues): Promise<FormValues> => {
       Authorization: `Bearer ${myKey}`,
     },
   };
-  const response = await axios.post(`${BASE_URL}`, values, option);
+  const response = await axios.post<Note>(`${BASE_URL}`, values, option);
+
   return response.data;
 };
 
-export const deleteNote = async (id: string) => {
+export const deleteNote = async (id: string): Promise<Note> => {
   const option = {
     headers: {
       accept: "application/json",
@@ -55,7 +56,7 @@ export const deleteNote = async (id: string) => {
     },
   };
 
-  const response = await axios.delete(`${BASE_URL}/${id}`, option);
-
+  const response = await axios.delete<Note>(`${BASE_URL}/${id}`, option);
+  console.log(response.data);
   return response.data;
 };

@@ -1,6 +1,6 @@
 import css from "./App.module.css";
 import Alert from "@mui/material/Alert";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, keepPreviousData } from "@tanstack/react-query";
 import { fetchNotes } from "../../services/noteService";
 import { useDebouncedCallback } from "use-debounce";
 import { BallTriangle } from "react-loader-spinner";
@@ -10,6 +10,7 @@ import { useState } from "react";
 import Modal from "../Modal/Modal";
 import SearchBox from "../SearchBox/SearchBox";
 import Pagination from "../Pagination/Pagination";
+import NoteForm from "../NoteForm/NoteForm";
 
 export default function App() {
   const [query, setQuery] = useState<string>("");
@@ -19,6 +20,7 @@ export default function App() {
   const handleChange = useDebouncedCallback(
     (evt: React.ChangeEvent<HTMLInputElement>) => {
       setQuery(evt.target.value);
+      setPage(1);
     },
     1000
   );
@@ -26,20 +28,32 @@ export default function App() {
   const { data, isFetching, isError } = useQuery({
     queryKey: ["notes", query, page],
     queryFn: () => fetchNotes(query, page),
-    // placeholderData: keepPreviousData,
+    placeholderData: keepPreviousData,
   });
-  console.log(isError);
+
+  const handleCloseModal = () => setOpenModal(!openModal);
+  // console.log(isError);
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
         <SearchBox onChange={handleChange} />
         {data !== undefined && data?.totalPages > 1 && (
-          <Pagination page={data.totalPages} changePage={(pg) => setPage(pg)} />
+          <Pagination
+            totalPage={data.totalPages}
+            currentPage={page}
+            changePage={(pg) => setPage(pg)}
+          />
         )}
         <button className={css.button} onClick={() => setOpenModal(!openModal)}>
           Create note +
         </button>
-        {openModal && <Modal onClose={() => setOpenModal(!openModal)} />}
+
+        {openModal && (
+          <Modal onClose={handleCloseModal}>
+            {" "}
+            <NoteForm closeModal={handleCloseModal} />{" "}
+          </Modal>
+        )}
       </header>
 
       {isFetching ? (
